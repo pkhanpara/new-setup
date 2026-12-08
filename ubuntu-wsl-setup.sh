@@ -35,6 +35,9 @@ echo ". `pip show powerline-status | grep Location | cut -d ':' -f2`/powerline/b
 # Install tmux-manager
 git clone https://github.com/tmux-plugins/tpm ~/.tmux/plugins/tpm
 
+# need this dir for tmux resurrect plugin
+mkdir -p ~/.tmux/resurrect
+
 # Setting up dotefiles
 echo 'Setting up dotfiles'
 for file in tmux.conf; do

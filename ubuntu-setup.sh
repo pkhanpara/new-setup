@@ -56,8 +56,6 @@ else
     echo "SSH keys already exists!"
 fi
 
-## Install chrome ##
-####################
 
 # Change default shell to zsh
 chsh -s `which zsh` $USER
