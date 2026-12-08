@@ -2,7 +2,7 @@
 
 echo 'Setting up dotfiles'
 
-for file in tmux.conf vimrc; do
+for file in tmux.conf; do
     echo "Creating symlink to $file"
     ln -bs $(pwd)/$file ~/.$file
 done
