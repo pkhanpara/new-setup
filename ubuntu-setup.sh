@@ -9,8 +9,8 @@ echo 'Done.'
 # install apps from software-repos
 echo 'Installing favourite applications'
 for package in "vim" "curl" "ubuntu-restricted-extras" "git-core" "git" \
-  "xclip" "htop" "python-pip" "python-virtualenv" \
- "ttf-mscorefonts-installer" "tmux" \
+  "xclip" "htop" "python3-pip" "python3-virtualenv" \
+ "tmux" \
   "network-manager-openvpn-gnome" "sublime-text" "zsh" "blueman"; do
     echo "**** installing $package ****"
     sudo apt-get install -y $package
