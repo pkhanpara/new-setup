@@ -22,6 +22,17 @@
     <string>--prefill-step-size</string>
     <string>512</string>
   </array>
+  <key>EnvironmentVariables</key>
+  <dict>
+    <!-- Automatic prefix caching (off by default): reuse the KV/linear-attention
+         state of a repeated prompt prefix instead of reprocessing it. 8192 blocks
+         x 16 tokens = ~128K tokens kept in memory; older blocks spill to disk
+         (~/.cache/mlx-vlm, 20 GB cap). -->
+    <key>APC_ENABLED</key>
+    <string>1</string>
+    <key>APC_NUM_BLOCKS</key>
+    <string>8192</string>
+  </dict>
   <key>RunAtLoad</key>
   <true/>
   <key>KeepAlive</key>
