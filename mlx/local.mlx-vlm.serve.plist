@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>local.mlx-vlm.serve</string>
+  <!-- Run from ~/models so the request model name "mb-default" resolves to the
+       ~/models/mb-default symlink (mlx_vlm.server has no alias option). -->
+  <key>WorkingDirectory</key>
+  <string>__HOME__/models</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>__HOME__/.local/bin/mlx_vlm.server</string>
+    <string>--host</string>
+    <string>0.0.0.0</string>
+    <string>--port</string>
+    <string>8080</string>
+    <string>--model</string>
+    <string>mb-default</string>
+    <!-- Default 2048 ran out of GPU memory ~94K tokens into a 118K prompt with
+         Qwen4-35B-A3B 4-bit on 48 GB; smaller chunks cap prefill's peak memory. -->
+    <string>--prefill-step-size</string>
+    <string>512</string>
+  </array>
+  <key>RunAtLoad</key>
+  <true/>
+  <key>KeepAlive</key>
+  <true/>
+  <key>ProcessType</key>
+  <string>Interactive</string>
+  <key>StandardOutPath</key>
+  <string>__HOME__/Library/Logs/mlx-vlm-server.log</string>
+  <key>StandardErrorPath</key>
+  <string>__HOME__/Library/Logs/mlx-vlm-server.log</string>
+</dict>
+</plist>

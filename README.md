@@ -32,3 +32,20 @@ Gemma 4 MoE model (~4B active params), which on a 48 GB M5 Pro processed prompts
 ~7x faster than the 31B dense model and stayed around 20-23 GB at 112K context.
 
 Clients use the OpenAI-compatible API at `http://<mac-ip>:11434/v1` with any API key.
+
+MLX service and GPU memory limit (macOS)
+--------------------------
+
+`mlx/setup-mlx-service.sh [hf-repo]` installs `mlx/local.mlx-vlm.serve.plist` as a
+LaunchAgent running `mlx_vlm.server` on `0.0.0.0:8080` (no auth), and points
+`~/models/mb-default` at the downloaded model so clients can request it as
+`mb-default` (default repo: `mlx-community/Qwen4-35B-A3B-4bit`, ~32 GB, text and
+images). It uses `--prefill-step-size 512`: the default 2048 ran out of GPU memory
+~94K tokens into a 118K prompt on a 48 GB Mac. KV-cache quantization (`--kv-bits`)
+fails with this model in mlx-vlm 0.8.6, so it's off.
+
+That model needs more than the ~36 GB macOS lets the GPU use by default.
+`mlx/setup-gpu-limit.sh [limit-mb]` (default 42000) sets `iogpu.wired_limit_mb` now
+and installs `mlx/local.iogpu-wired-limit.plist` as a LaunchDaemon so it's reapplied
+at boot. Don't run the Ollama and MLX models at the same time on 48 GB: together
+they need more memory than the Mac has.
